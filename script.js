@@ -43,7 +43,7 @@ function count(el){
     el.textContent=Math.round(n*e)+suf;if(p<1)requestAnimationFrame(f)}
   el.textContent="0"+suf;requestAnimationFrame(f)}
 if(io){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);co.unobserve(e.target)}})},{threshold:.6});
-  document.querySelectorAll(".stat b").forEach(function(b){co.observe(b)})}
+  document.querySelectorAll(".stat b,.tile b").forEach(function(b){co.observe(b)})}
 
 /* Barres de niveau */
 if(io&&!rm){
@@ -55,7 +55,7 @@ if(io&&!rm){
   var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
     var el=e.target;el.classList.add("in");ro.unobserve(el);
     setTimeout(function(){el.classList.remove("rv","in");el.style.removeProperty("--d")},1200)}})},{threshold:.15});
-  document.querySelectorAll(".win,.cert,.grid>div,.job,.tags li").forEach(function(el){
+  document.querySelectorAll(".win,.tile,.cert,.grid>div,.job,.tags li").forEach(function(el){
     var sibs=Array.prototype.filter.call(el.parentNode.children,function(c){return c.tagName===el.tagName});
     el.style.setProperty("--d",(sibs.indexOf(el)%6)*70+"ms");el.classList.add("rv");ro.observe(el)})}
 
