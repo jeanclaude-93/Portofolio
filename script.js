@@ -65,4 +65,20 @@ if(!rm&&matchMedia("(hover:hover) and (pointer:fine)").matches){
     c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       c.style.transform="perspective(800px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg)"});
     c.addEventListener("pointerleave",function(){c.style.transform=""})})}
+
+/* Titres animés de « Ce que j'apporte » : lettre par lettre */
+(function(){
+  var ts=document.querySelectorAll("#apport .win b,#en-apport .win b");if(!ts.length)return;
+  ts.forEach(function(b,k){
+    var txt=b.textContent;b.setAttribute("aria-label",txt);b.textContent="";var i=0;
+    b.style.setProperty("--c",k%4);
+    txt.split(" ").forEach(function(word,wi){
+      var w=document.createElement("span");w.className="w";w.setAttribute("aria-hidden","true");
+      word.split("").forEach(function(c){var s=document.createElement("span");s.className="ch";s.textContent=c;s.style.setProperty("--i",i++);w.appendChild(s)});
+      if(wi)b.appendChild(document.createTextNode(" "));b.appendChild(w);i++});
+  });
+  if(rm||!io){ts.forEach(function(b){b.classList.add("go")});return}
+  var to=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("go");to.unobserve(e.target)}})},{threshold:.8});
+  ts.forEach(function(b){to.observe(b)});
+})();
 })();

@@ -358,3 +358,20 @@ body{padding-bottom:5.2rem}
 [data-theme="dark"] .tile{background:#10202F;border-color:var(--line);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #apport .wins,#en-apport .wins{grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
 #apport .win,#en-apport .win{position:relative;padding-top:1.3rem}
+
+/* ---- Ce que j'apporte : titres animés ---- */
+#apport .wins,#en-apport .wins{counter-reset:ap}
+#apport .win,#en-apport .win{padding-right:3.6rem}
+#apport .win::before,#en-apport .win::before{counter-increment:ap;content:"0" counter(ap);position:absolute;top:.7rem;right:1rem;font:800 1.7rem/1 Archivo,system-ui,sans-serif;color:var(--pallet);opacity:.55;transition:transform .3s,opacity .3s}
+#apport .win:hover::before,#en-apport .win:hover::before{opacity:1;transform:scale(1.2) rotate(-6deg)}
+#apport .win b,#en-apport .win b{position:relative;padding-bottom:.55rem;margin-bottom:.6rem}
+#apport .win b::after,#en-apport .win b::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--teal),#7C5CFF);transition:width .8s cubic-bezier(.2,.8,.2,1) .5s}
+#apport .win b.go::after,#en-apport .win b.go::after{width:3.2rem}
+#apport .win:hover b.go::after,#en-apport .win:hover b.go::after{width:100%;transition-delay:0s}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;opacity:0}
+b.go .ch{opacity:1;animation:chIn .55s cubic-bezier(.2,.9,.3,1.5) backwards;animation-delay:calc(var(--i)*30ms + var(--c)*160ms)}
+@keyframes chIn{from{opacity:0;transform:translateY(.7em) rotate(8deg) scale(.7)}}
+.win:hover b.go .ch{animation:chHop .45s ease both;animation-delay:calc(var(--i)*22ms)}
+@keyframes chHop{40%{transform:translateY(-.28em);color:#7C5CFF}}
+@media(prefers-reduced-motion:reduce){.ch{opacity:1}b.go .ch,.win:hover b.go .ch{animation:none}#apport .win b::after,#en-apport .win b::after{width:3.2rem;transition:none}}
