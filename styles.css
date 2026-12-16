@@ -375,3 +375,9 @@ b.go .ch{opacity:1;animation:chIn .55s cubic-bezier(.2,.9,.3,1.5) backwards;anim
 .win:hover b.go .ch{animation:chHop .45s ease both;animation-delay:calc(var(--i)*22ms)}
 @keyframes chHop{40%{transform:translateY(-.28em);color:#7C5CFF}}
 @media(prefers-reduced-motion:reduce){.ch{opacity:1}b.go .ch,.win:hover b.go .ch{animation:none}#apport .win b::after,#en-apport .win b::after{width:3.2rem;transition:none}}
+
+/* Sous-bloc « Lien avec mon métier » : tirets au lieu de puces */
+.job .org.sub{margin-top:1.1rem}
+.job ul.dash{list-style:none;padding-left:1.1rem}
+.job ul.dash li{position:relative}
+.job ul.dash li::before{content:"–";position:absolute;left:-1rem;color:var(--teal);font-weight:700}
